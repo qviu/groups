@@ -1,34 +1,31 @@
 {
 const DOMAIN = 'groups.id';
-const CONTOH = 'rt05-melati';
+const CONTOH = 'kelompok-3';
 const $ = id => document.getElementById(id);
 const REGISTRI = $('buka').href;
 const nama = $('nama'), hasil = $('hasil'), papan = $('papan'), tujuan = $('tujuan');
 
-// "RT 05 Melati" -> "rt-05-melati"; hanya a-z, 0-9, dan tanda hubung
+// "Kelompok 3 TI" -> "kelompok-3-ti"; hanya a-z, 0-9, dan tanda hubung
 const rapikan = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/\.groups\.id\s*$/, '').replace(/[\s_.]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-/, '');
 const pilihan = () => rapikan(nama.value).slice(0, 63).replace(/-$/, '');
 
-// Bendera kecil di bawah papan gapura
-const warna = ['var(--merah)', '#fff', 'var(--teal)', '#ffc933'];
-$('bendera').innerHTML = [364, 600].map(x0 => [.1, .23, .36, .5, .64, .77, .9].map((t, i) => {
-  const x = x0 + 236 * t, y = 268 + 116 * t * (1 - t);
-  return `<path d="M${x - 11} ${y - 1}h22l-11 26z" fill="${warna[(i + (x0 > 400 ? 3 : 0)) % 4]}"/>`;
-}).join('')).join('');
+// Spiral buku dan tombol kalkulator
+$('spirals').innerHTML = Array.from({ length: 13 }, (_, i) => `<use href="#spiral" x="${324 + i * 46}" y="38"/>`).join('');
+$('tombol').innerHTML = Array.from({ length: 16 }, (_, i) => `<rect x="${16 + i % 4 * 28}" y="${80 + (i >> 2) * 35}" width="22" height="25" rx="5" fill="${i === 15 ? 'var(--kuning)' : i % 4 === 3 ? 'var(--pink)' : '#e6eaf6'}"/>`).join('');
 
+// Nama di buku catatan, dengan coretan stabilo selebar tulisannya
 function tulisPapan() {
   papan.textContent = pilihan() || CONTOH;
-  papan.setAttribute('font-size', 64);
-  const lebar = papan.getComputedTextLength();
-  if (lebar > 520) papan.setAttribute('font-size', 64 * 520 / lebar);
+  papan.setAttribute('font-size', 120);
+  let lebar = papan.getComputedTextLength();
+  if (lebar > 540) { papan.setAttribute('font-size', 120 * 540 / lebar); lebar = 540; }
+  const k = 600 - lebar / 2 - 20, n = 600 + lebar / 2 + 20;
+  $('stabilo').setAttribute('d', `M${k} 163L${n - 6} 154l8 15-6 12 5 16-7 15L${k + 5} 220l-8-14 6-13-7-14z`);
 }
 
 // Tujuan yang didukung. Tambah pilihan baru cukup di sini.
 const TUJUAN = [
-  { id: 'server', nama: 'Hosting atau VPS', tipe: 'A', label: 'Alamat IP server', contoh: '203.0.113.10',
-    sah: v => /^(\d{1,3}\.){3}\d{1,3}$/.test(v) && v.split('.').every(n => +n < 256), galat: 'Isi dengan alamat IPv4, misalnya 203.0.113.10.',
-    lanjut: a => `Setelah itu, tambahkan ${a} sebagai domain di cPanel atau server web-mu.` },
   { id: 'github', nama: 'GitHub Pages', tipe: 'CNAME', label: 'Alamat GitHub Pages', contoh: 'namakamu.github.io',
     sah: v => /^[a-z0-9-]+\.github\.io$/.test(v), galat: 'Isi dengan namakamu.github.io, tanpa nama repositori.',
     lanjut: a => `Setelah itu, buka Settings → Pages di repositorimu dan isi Custom domain dengan ${a}.` },
@@ -38,6 +35,9 @@ const TUJUAN = [
   { id: 'netlify', nama: 'Netlify', tipe: 'CNAME', label: 'Alamat Netlify', contoh: 'situsmu.netlify.app',
     sah: v => /^[a-z0-9-]+\.netlify\.app$/.test(v), galat: 'Isi dengan alamat yang berakhiran .netlify.app.',
     lanjut: a => `Tambahkan juga ${a} di menu Domain management pada proyekmu.` },
+  { id: 'server', nama: 'Hosting atau VPS', tipe: 'A', label: 'Alamat IP server', contoh: '203.0.113.10',
+    sah: v => /^(\d{1,3}\.){3}\d{1,3}$/.test(v) && v.split('.').every(n => +n < 256), galat: 'Isi dengan alamat IPv4, misalnya 203.0.113.10.',
+    lanjut: a => `Setelah itu, tambahkan ${a} sebagai domain di cPanel atau server web-mu.` },
 ];
 let aktif = TUJUAN[0];
 const isi = {};
@@ -93,7 +93,7 @@ $('cek').addEventListener('submit', async e => {
     const [ada, acak] = await Promise.all([tanyaDNS(n), tanyaDNS('cek-' + Math.random().toString(36).slice(2, 14))]);
     if (g !== giliran) return;
     if (acak) pesan(`Status ${n}.${DOMAIN} belum bisa dipastikan dari sini.`, 'Cek di FreeDNS', REGISTRI);
-    else if (ada) pesan(`${n}.${DOMAIN} sudah dipakai. Coba tambahkan kota, angkatan, atau nomor.`);
+    else if (ada) pesan(`${n}.${DOMAIN} sudah dipakai. Coba tambahkan jurusan, angkatan, atau nama sekolah.`);
     else pesan(`${n}.${DOMAIN} tampaknya masih kosong. Kepastiannya saat kamu menyimpannya di FreeDNS.`, 'Siapkan isiannya', '#cara');
   } catch {
     if (g === giliran) pesan('Pengecekan sedang tidak bisa dilakukan. FreeDNS akan memberi tahu jika nama itu sudah dipakai.', 'Siapkan isiannya', '#cara');
