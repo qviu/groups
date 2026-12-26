@@ -7,18 +7,11 @@ Landing page untuk groups.id, domain berbagi yang memakai layanan FreeDNS (afrai
 - `aset/gaya.css`: tampilan, termasuk warna mode terang dan gelap
 - `aset/situs.js`: cek nama lewat DNS dan isian formulir FreeDNS (tambah tujuan baru di `TUJUAN`; teks dua bahasa lewat `t(id, en)`)
 - `404.html`: halaman tidak ditemukan
-- `CNAME`: berisi `groups.id`, ditambahkan lagi saat DNS sudah siap
 
 Setelah mengubah CSS atau JS, naikkan angka `?v=N` di `index.html`, `en/index.html`, dan `404.html`.
 
-## DNS di FreeDNS
+## Alamat
 
-| Type | Subdomain | Destination |
-| --- | --- | --- |
-| A | (kosong) | 185.199.108.153 |
-| A | (kosong) | 185.199.109.153 |
-| A | (kosong) | 185.199.110.153 |
-| A | (kosong) | 185.199.111.153 |
-| CNAME | www | qviu.github.io |
+Situs ini tetap di https://qviu.com/groups/. `groups.id` dan `www.groups.id` dialihkan ke sana lewat menu Web Forward di FreeDNS, jadi repositori ini tidak memakai berkas `CNAME`.
 
 Jangan memverifikasi groups.id di pengaturan Pages akun GitHub. Verifikasi membuat subdomain langsung hanya bisa dipakai oleh akun itu, sehingga pengguna groups.id lain tidak bisa memakai GitHub Pages.
