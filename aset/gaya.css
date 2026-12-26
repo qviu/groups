@@ -22,6 +22,7 @@ header,section,footer{padding-inline:max(5vw,16px,calc(50vw - 620px))}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:10px;background:var(--biru);color:#fff}
 .logo{font-size:24px;color:inherit;text-decoration:none;padding-block:9px}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{color:inherit;font-weight:600;text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
+.bendera{display:flex;align-items:center;justify-content:center;width:46px;margin-inline:-8px}.bendera svg{width:30px;height:20px;border-radius:3px;outline:1.5px solid #fff}.bendera:hover svg{outline-width:3px}
 
 .hero{background:var(--biru);color:#fff;overflow:clip;padding-inline:0;padding-top:clamp(14px,2.4vw,32px)}
 .ajak{max-width:800px;margin:auto;padding-inline:16px;text-align:center}
