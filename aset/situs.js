@@ -1,6 +1,8 @@
 {
 const DOMAIN = 'groups.id';
-const CONTOH = 'kelompok-3';
+const EN = document.documentElement.lang === 'en';
+const t = (id, en) => EN ? en : id; // teks menurut bahasa halaman
+const CONTOH = t('kelompok-3', 'study-group');
 const $ = id => document.getElementById(id);
 const REGISTRI = $('buka').href;
 const nama = $('nama'), hasil = $('hasil'), papan = $('papan'), tujuan = $('tujuan');
@@ -26,28 +28,28 @@ function tulisPapan() {
 
 // Tujuan yang didukung. Tambah pilihan baru cukup di sini.
 const TUJUAN = [
-  { id: 'github', nama: 'GitHub Pages', tipe: 'CNAME', label: 'Alamat GitHub Pages', contoh: 'namakamu.github.io',
-    sah: v => /^[a-z0-9-]+\.github\.io$/.test(v), galat: 'Isi dengan namakamu.github.io, tanpa nama repositori.',
-    lanjut: a => `Setelah itu, buka Settings → Pages di repositorimu dan isi Custom domain dengan ${a}.` },
-  { id: 'cloudflare', nama: 'Cloudflare Pages', tipe: 'CNAME', label: 'Alamat Cloudflare Pages', contoh: 'proyekmu.pages.dev',
-    sah: v => /^([a-z0-9-]+\.)+pages\.dev$/.test(v), galat: 'Isi dengan alamat yang berakhiran .pages.dev.',
-    lanjut: a => `Tambahkan juga ${a} di menu Custom domains pada proyekmu.` },
-  { id: 'netlify', nama: 'Netlify', tipe: 'CNAME', label: 'Alamat Netlify', contoh: 'situsmu.netlify.app',
-    sah: v => /^[a-z0-9-]+\.netlify\.app$/.test(v), galat: 'Isi dengan alamat yang berakhiran .netlify.app.',
-    lanjut: a => `Tambahkan juga ${a} di menu Domain management pada proyekmu.` },
-  { id: 'server', nama: 'Hosting atau VPS', tipe: 'A', label: 'Alamat IP server', contoh: '203.0.113.10',
-    sah: v => /^(\d{1,3}\.){3}\d{1,3}$/.test(v) && v.split('.').every(n => +n < 256), galat: 'Isi dengan alamat IPv4, misalnya 203.0.113.10.',
-    lanjut: a => `Setelah itu, tambahkan ${a} sebagai domain di cPanel atau server web-mu.` },
+  { id: 'github', nama: 'GitHub Pages', tipe: 'CNAME', label: t('Alamat GitHub Pages', 'GitHub Pages address'), contoh: t('namakamu', 'yourname') + '.github.io',
+    sah: v => /^[a-z0-9-]+\.github\.io$/.test(v), galat: t('Isi dengan namakamu.github.io, tanpa nama repositori.', 'Enter yourname.github.io, without the repository name.'),
+    lanjut: a => t(`Setelah itu, buka Settings → Pages di repositorimu dan isi Custom domain dengan ${a}.`, `Then open Settings → Pages in your repository and set Custom domain to ${a}.`) },
+  { id: 'cloudflare', nama: 'Cloudflare Pages', tipe: 'CNAME', label: t('Alamat Cloudflare Pages', 'Cloudflare Pages address'), contoh: t('proyekmu', 'yourproject') + '.pages.dev',
+    sah: v => /^([a-z0-9-]+\.)+pages\.dev$/.test(v), galat: t('Isi dengan alamat yang berakhiran .pages.dev.', 'Enter an address that ends in .pages.dev.'),
+    lanjut: a => t(`Tambahkan juga ${a} di menu Custom domains pada proyekmu.`, `Also add ${a} under Custom domains in your project.`) },
+  { id: 'netlify', nama: 'Netlify', tipe: 'CNAME', label: t('Alamat Netlify', 'Netlify address'), contoh: t('situsmu', 'yoursite') + '.netlify.app',
+    sah: v => /^[a-z0-9-]+\.netlify\.app$/.test(v), galat: t('Isi dengan alamat yang berakhiran .netlify.app.', 'Enter an address that ends in .netlify.app.'),
+    lanjut: a => t(`Tambahkan juga ${a} di menu Domain management pada proyekmu.`, `Also add ${a} under Domain management in your project.`) },
+  { id: 'server', nama: t('Hosting atau VPS', 'Web host or VPS'), tipe: 'A', label: t('Alamat IP server', 'Server IP address'), contoh: '203.0.113.10',
+    sah: v => /^(\d{1,3}\.){3}\d{1,3}$/.test(v) && v.split('.').every(n => +n < 256), galat: t('Isi dengan alamat IPv4, misalnya 203.0.113.10.', 'Enter an IPv4 address, such as 203.0.113.10.'),
+    lanjut: a => t(`Setelah itu, tambahkan ${a} sebagai domain di cPanel atau server web-mu.`, `Then add ${a} as a domain in cPanel or on your web server.`) },
 ];
 let aktif = TUJUAN[0];
-const isi = {};
+const isi = {}, SALIN = t('Salin', 'Copy');
 
-$('pilih').innerHTML = TUJUAN.map(t => `<button type="button" id="ke-${t.id}">${t.nama}</button>`).join('');
+$('pilih').innerHTML = TUJUAN.map(x => `<button type="button" id="ke-${x.id}">${x.nama}</button>`).join('');
 
 function tulisForm() {
   const n = pilihan() || CONTOH, v = tujuan.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   isi[aktif.id] = tujuan.value;
-  for (const t of TUJUAN) $('ke-' + t.id).setAttribute('aria-pressed', t === aktif);
+  for (const x of TUJUAN) $('ke-' + x.id).setAttribute('aria-pressed', x === aktif);
   $('label-tujuan').textContent = aktif.label;
   tujuan.placeholder = aktif.contoh;
   const salah = v && !aktif.sah(v);
@@ -57,9 +59,9 @@ function tulisForm() {
     dt.textContent = k; dd.textContent = w; d.append(dt, dd);
     if (k === 'Subdomain' || k === 'Destination') {
       const b = document.createElement('button');
-      b.type = 'button'; b.textContent = 'Salin'; b.setAttribute('aria-label', 'Salin ' + k);
-      b.onclick = () => navigator.clipboard.writeText(w).then(() => b.textContent = 'Tersalin', () => b.textContent = 'Gagal')
-        .then(() => setTimeout(() => b.textContent = 'Salin', 1800));
+      b.type = 'button'; b.textContent = SALIN; b.setAttribute('aria-label', SALIN + ' ' + k);
+      b.onclick = () => navigator.clipboard.writeText(w).then(() => b.textContent = t('Tersalin', 'Copied'), () => b.textContent = t('Gagal', 'Failed'))
+        .then(() => setTimeout(() => b.textContent = SALIN, 1800));
       d.append(b);
     }
     return d;
@@ -81,37 +83,39 @@ const tanyaDNS = async n => {
   return j.Status === 0;
 };
 
+const SIAPKAN = t('Siapkan isiannya', 'Prepare the form');
 let giliran = 0;
 $('cek').addEventListener('submit', async e => {
   e.preventDefault();
   const n = pilihan(), g = ++giliran;
-  if (!n) { pesan('Ketik dulu nama grupnya.'); nama.focus(); return; }
+  if (!n) { pesan(t('Ketik dulu nama grupnya.', 'Type a group name first.')); nama.focus(); return; }
   nama.value = n;
-  pesan('Mengecek ' + n + '.' + DOMAIN + '…');
+  pesan(t('Mengecek ', 'Checking ') + n + '.' + DOMAIN + '…');
   try {
     // Nama acak ikut dicek: jika ia juga ada, domain memakai wildcard dan hasilnya tidak bermakna
     const [ada, acak] = await Promise.all([tanyaDNS(n), tanyaDNS('cek-' + Math.random().toString(36).slice(2, 14))]);
     if (g !== giliran) return;
-    if (acak) pesan(`Status ${n}.${DOMAIN} belum bisa dipastikan dari sini.`, 'Cek di FreeDNS', REGISTRI);
-    else if (ada) pesan(`${n}.${DOMAIN} sudah dipakai. Coba tambahkan jurusan, angkatan, atau nama sekolah.`);
-    else pesan(`${n}.${DOMAIN} tampaknya masih kosong. Kepastiannya saat kamu menyimpannya di FreeDNS.`, 'Siapkan isiannya', '#cara');
+    if (acak) pesan(t(`Status ${n}.${DOMAIN} belum bisa dipastikan dari sini.`, `We can’t tell from here whether ${n}.${DOMAIN} is free.`), t('Cek di FreeDNS', 'Check on FreeDNS'), REGISTRI);
+    else if (ada) pesan(t(`${n}.${DOMAIN} sudah dipakai. Coba tambahkan jurusan, angkatan, atau nama sekolah.`, `${n}.${DOMAIN} is taken. Try adding your major, class year, or school name.`));
+    else pesan(t(`${n}.${DOMAIN} tampaknya masih kosong. Kepastiannya saat kamu menyimpannya di FreeDNS.`, `${n}.${DOMAIN} looks free. You’ll know for sure when you save it on FreeDNS.`), SIAPKAN, '#cara');
   } catch {
-    if (g === giliran) pesan('Pengecekan sedang tidak bisa dilakukan. FreeDNS akan memberi tahu jika nama itu sudah dipakai.', 'Siapkan isiannya', '#cara');
+    if (g === giliran) pesan(t('Pengecekan sedang tidak bisa dilakukan. FreeDNS akan memberi tahu jika nama itu sudah dipakai.', 'The check isn’t available right now. FreeDNS will tell you if the name is taken.'), SIAPKAN, '#cara');
   }
 });
 
+const PETUNJUK = hasil.textContent;
 nama.addEventListener('input', () => {
   giliran++;
   const r = rapikan(nama.value);
   if (r !== nama.value) { const p = rapikan(nama.value.slice(0, nama.selectionStart)).length; nama.value = r; nama.setSelectionRange(p, p); }
-  pesan('Huruf, angka, dan tanda hubung. Spasi otomatis menjadi tanda hubung.');
+  pesan(PETUNJUK);
   tulisPapan(); tulisForm();
 });
 tujuan.addEventListener('input', tulisForm);
 $('pilih').addEventListener('click', e => {
-  const t = TUJUAN.find(t => 'ke-' + t.id === e.target.id);
-  if (!t) return;
-  aktif = t; tujuan.value = isi[t.id] || ''; tulisForm();
+  const x = TUJUAN.find(x => 'ke-' + x.id === e.target.id);
+  if (!x) return;
+  aktif = x; tujuan.value = isi[x.id] || ''; tulisForm();
 });
 tulisPapan(); tulisForm();
 document.fonts?.ready.then(tulisPapan);
