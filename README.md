@@ -4,11 +4,12 @@ Landing page untuk groups.id, domain berbagi yang memakai layanan FreeDNS (afrai
 
 - `index.html`: isi halaman dan ilustrasi meja belajar
 - `en/index.html`: versi bahasa Inggris dengan warna hijau daun; ubah bersama versi Indonesia
+- `ketentuan/index.html`: terjemahan tidak resmi AUP FreeDNS; cocokkan dengan teks asli jika FreeDNS mengubahnya
 - `aset/gaya.css`: tampilan, termasuk warna mode terang dan gelap
 - `aset/situs.js`: cek nama lewat DNS dan isian formulir FreeDNS (tambah tujuan baru di `TUJUAN`; teks dua bahasa lewat `t(id, en)`)
 - `404.html`: halaman tidak ditemukan
 
-Setelah mengubah CSS atau JS, naikkan angka `?v=N` di `index.html`, `en/index.html`, dan `404.html`.
+Setelah mengubah CSS atau JS, naikkan angka `?v=N` di `index.html`, `en/index.html`, `ketentuan/index.html`, dan `404.html`.
 
 ## Alamat
 
