@@ -88,7 +88,7 @@ let giliran = 0;
 $('cek').addEventListener('submit', async e => {
   e.preventDefault();
   const n = pilihan(), g = ++giliran;
-  if (!n) { pesan(t('Ketik dulu nama grupnya.', 'Type a group name first.')); nama.focus(); return; }
+  if (!n) { pesan(t('Tik dulu nama grupnya.', 'Type a group name first.')); nama.focus(); return; }
   nama.value = n;
   pesan(t('Mengecek ', 'Checking ') + n + '.' + DOMAIN + '…');
   try {
